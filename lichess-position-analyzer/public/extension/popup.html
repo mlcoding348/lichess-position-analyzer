@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lichess Position Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="popup-root">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-title">Lichess Analyzer</span>
+          <span id="status-text" class="status-label">Initializing</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-toggle-sidebar" class="icon-btn" title="Show or Hide On-Page Sidebar" type="button">Sidebar</button>
+          <button id="btn-flip" class="icon-btn" title="Flip Board View" type="button">Flip</button>
+          <button id="btn-toggle-run" class="icon-btn" title="Pause or Resume Engine" type="button">Pause</button>
+          <button id="btn-restart" class="icon-btn" title="Restart Stockfish Worker" type="button">Restart</button>
+        </div>
+      </header>
+
+      <div id="no-board-view" class="empty-panel hidden">
+        <p class="empty-title">No active Lichess board detected</p>
+        <p class="empty-desc">
+          Open an Analysis Board, Study, Puzzle, or completed game on <strong>lichess.org</strong> to begin local Stockfish analysis.
+        </p>
+      </div>
+
+      <main id="analysis-view" class="main-panel">
+        <div id="engine-lock-banner" class="engine-lock-banner hidden">
+          <div id="engine-lock-title" class="engine-lock-title">Engine Locked</div>
+          <p id="engine-lock-reason" class="engine-lock-desc"></p>
+        </div>
+
+        <section class="board-eval-row">
+          <div class="eval-bar-wrap" aria-label="Position evaluation bar">
+            <div id="eval-bar-white" class="eval-bar-white" style="height: 50%"></div>
+            <span id="eval-bar-score" class="eval-bar-score">0.00</span>
+          </div>
+
+          <div class="mini-board-wrap">
+            <div id="mini-board" class="mini-board" aria-label="Current board position"></div>
+            <svg id="move-arrow-layer" class="move-arrow-layer" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="telemetry-col">
+            <div class="metric-block">
+              <span class="metric-label">Evaluation</span>
+              <span id="eval-main" class="metric-value tabular">0.00</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Side to move</span>
+              <span id="side-to-move" class="metric-value">White</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Depth</span>
+              <span id="search-depth" class="metric-value tabular">0 / 16</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Context</span>
+              <span id="game-context" class="metric-value-sm">Analysis</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Speed</span>
+              <span id="engine-nps" class="metric-value-sm tabular">0 nps</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="pv-section">
+          <div class="section-header">
+            <span>Top Candidate Moves</span>
+            <span id="game-status" class="section-meta">Active Position</span>
+          </div>
+          <div id="pv-list" class="pv-list">
+            <div class="pv-empty">Waiting for engine lines...</div>
+          </div>
+        </section>
+
+        <section class="fen-section">
+          <div class="fen-header">
+            <span>FEN</span>
+            <button id="btn-copy-fen" class="copy-btn" type="button">Copy FEN</button>
+          </div>
+          <div id="fen-display" class="fen-code">rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</div>
+        </section>
+
+        <section class="controls-bar">
+          <label class="control-item">
+            <span>Depth</span>
+            <select id="select-depth">
+              <option value="10">10</option>
+              <option value="12">12</option>
+              <option value="14">14</option>
+              <option value="16" selected>16</option>
+              <option value="18">18</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+
+          <label class="control-item">
+            <span>Lines</span>
+            <select id="select-multipv">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select>
+          </label>
+
+          <span id="policy-note" class="policy-note">Code policy: locked</span>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
