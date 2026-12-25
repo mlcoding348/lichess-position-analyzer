@@ -1,0 +1,13 @@
+/* Non-interfering host page stylesheet for lichess.org & chess.com.
+ * All analyzer UI is isolated inside the #cpa-shadow-host Shadow DOM root. */
+#cpa-shadow-host {
+  all: initial;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  overflow: visible;
+  z-index: 2147483640;
+  pointer-events: none;
+}

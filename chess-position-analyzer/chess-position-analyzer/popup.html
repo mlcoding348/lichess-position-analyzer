@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chess Position Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+  <body>
+    <div class="popup-root">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-title">Chess Analyzer</span>
+          <span id="status-text" class="status-label">Initializing</span>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-toggle-sidebar" class="icon-btn" title="Show or Hide On-Page Sidebar" type="button">Sidebar</button>
+          <button id="btn-flip" class="icon-btn" title="Flip Board View" type="button">Flip</button>
+          <button id="btn-toggle-run" class="icon-btn" title="Globally Pause or Resume Engine" type="button">Pause All</button>
+          <button id="btn-restart" class="icon-btn" title="Restart Stockfish Worker" type="button">Restart</button>
+        </div>
+      </header>
+
+      <div id="no-board-view" class="empty-panel hidden">
+        <p id="empty-title" class="empty-title">No active chessboard detected</p>
+        <p id="empty-desc" class="empty-desc">
+          Open a board on <strong>lichess.org</strong> or <strong>chess.com</strong> to inspect position FEN, detected mode, and policy status.
+        </p>
+        <div class="empty-meta-row">
+          <span id="empty-site-mode" class="policy-note">site: -- · mode: --</span>
+        </div>
+        <div class="empty-global-controls">
+          <span id="empty-pause-status" class="policy-note">global pause: false</span>
+          <button id="btn-empty-pause" class="icon-btn" type="button">Pause All</button>
+          <button id="btn-empty-reset-overrides" class="icon-btn hidden" type="button">Reset Overrides</button>
+        </div>
+      </div>
+
+      <main id="analysis-view" class="main-panel">
+        <div id="engine-lock-banner" class="engine-lock-banner hidden">
+          <div id="engine-lock-title" class="engine-lock-title">Engine Disabled</div>
+          <p id="engine-lock-reason" class="engine-lock-desc"></p>
+        </div>
+
+        <section class="board-eval-row">
+          <div class="eval-bar-wrap" aria-label="Position evaluation bar">
+            <div id="eval-bar-white" class="eval-bar-white" style="height: 50%"></div>
+            <span id="eval-bar-score" class="eval-bar-score">--</span>
+          </div>
+
+          <div class="mini-board-wrap">
+            <div id="mini-board" class="mini-board" aria-label="Current board position"></div>
+            <svg id="move-arrow-layer" class="move-arrow-layer" viewBox="0 0 800 800" preserveAspectRatio="none"></svg>
+          </div>
+
+          <div class="telemetry-col">
+            <div class="metric-block">
+              <span class="metric-label">Site</span>
+              <span id="site-label" class="metric-value-sm">--</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Mode</span>
+              <span id="game-context" class="metric-value-sm">--</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Evaluation</span>
+              <span id="eval-main" class="metric-value tabular">--</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Turn</span>
+              <span id="side-to-move" class="metric-value-sm">White</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Depth</span>
+              <span id="search-depth" class="metric-value-sm tabular">--</span>
+            </div>
+            <div class="metric-block">
+              <span class="metric-label">Speed</span>
+              <span id="engine-nps" class="metric-value-sm tabular">0 nps</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="pv-section" class="pv-section">
+          <div class="section-header">
+            <span>Top Candidate Moves</span>
+            <span id="game-status" class="section-meta">Active Position</span>
+          </div>
+          <div id="pv-list" class="pv-list"></div>
+        </section>
+
+        <section class="fen-section">
+          <div class="fen-header">
+            <span id="fen-label">FEN</span>
+            <button id="btn-copy-fen" class="copy-btn" type="button">Copy FEN</button>
+          </div>
+          <div id="fen-display" class="fen-code">--</div>
+        </section>
+
+        <section class="controls-bar">
+          <label class="control-item">
+            <span>Depth</span>
+            <select id="select-depth">
+              <option value="10">10</option>
+              <option value="12">12</option>
+              <option value="14">14</option>
+              <option value="16" selected>16</option>
+              <option value="18">18</option>
+              <option value="20">20</option>
+            </select>
+          </label>
+
+          <label class="control-item">
+            <span>Lines</span>
+            <select id="select-multipv">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+            </select>
+          </label>
+
+          <span id="policy-note" class="policy-note">policy.js: default</span>
+        </section>
+
+        <section class="policy-card">
+          <div class="policy-summary-row">
+            <span id="policy-lock-badge" class="lock-pill">source: default</span>
+            <span id="global-pause-note" class="policy-note">global: active</span>
+          </div>
+          <div class="policy-actions-row">
+            <button id="btn-toggle-mode" class="icon-btn" type="button">Enable Mode</button>
+            <button id="btn-reset-overrides" class="icon-btn hidden" type="button">Reset Overrides</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
